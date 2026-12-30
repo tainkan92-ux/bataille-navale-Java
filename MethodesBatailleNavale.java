@@ -9,10 +9,10 @@ public class MethodesBatailleNavale {
 
     public static final char RATE = 'O';  // si rate bateau
     public static final char TOUCHE = 'X'; // si touche bateau
-    public static final char VIDE = '.'; // le char par defaut dans le bateau
+    public static final char VIDE = '.'; // le char par defaut dans le plateau
 
     public static final int TAILLEPLATEAU = 10;
-    // création du tableau des bateaux
+    // création des listes avec les bateaux
     public static final char PORTEAVION = 'p';
     public static final char CROISEUR = 'c';
     public static final char CONTRETORPILLEUR='d';
@@ -314,33 +314,6 @@ public class MethodesBatailleNavale {
             }
         }
     }
-
-    public static int choixIndiceLigneOuColonneAlea(){
-        int indiceFinale = 0;
-        int [] choixAlea = new int [10];
-        choixAlea[0] = 5;
-        choixAlea[1] = 5;
-        choixAlea[2] = 5;
-        choixAlea[3] = 20; // milieu du plateau ligne 4
-        choixAlea[4] = 20; // milieu du plateau ligne 5
-        choixAlea[5] = 20; // milieu du bateau  ligne 6
-        choixAlea[6] = 5;
-        choixAlea[7] = 5;
-        choixAlea[8] = 5;
-        choixAlea[9] = 5;
-
-        int aleatoire = (int) (Math.random() * 100);
-
-        for (int i = 0; i < choixAlea.length; i++) {
-            aleatoire -= choixAlea[i];
-            if(aleatoire < 0)
-                indiceFinale = i;
-        }
-
-
-        return indiceFinale;
-    }
-
 
     //Demande au joueur d'écrire un pseudo compris entre 2 et 20 caractères.
     public static String ecritLesPseudos(int numJoueur) {
