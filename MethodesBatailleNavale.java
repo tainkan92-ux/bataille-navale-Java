@@ -288,7 +288,7 @@ public class MethodesBatailleNavale {
 
                 System.out.println("Saisir la colonne (A à J) :");
                 col = (int) (Math.random()*10);
-                System.out.println("Je choisis la colonne " + Character.toUpperCase((char) col));
+                System.out.println("Je choisis la colonne " + (char) ('A' + col));
 
 
                 // demande le sens du bateau
@@ -336,10 +336,14 @@ public class MethodesBatailleNavale {
             char bateauTouche = pAdversaire[ligne][colonne];
             pGuess[ligne][colonne] = TOUCHE;
             pAdversaire[ligne][colonne] = TOUCHE;
-            System.out.println("bâteau touché, rejouer !");
-            if (bateauCoule(pAdversaire, bateauTouche)) {
-                System.out.println("Vous avez coulé un bâteau, bien joué, vous pouvez rejouer !");
-                bateauxAdversaire.remove(Character.valueOf(bateauTouche));
+            if (!bateauCoule(pAdversaire, bateauTouche))
+                System.out.println("Vous avez touché un bateau, vous pouvez rejouer !");
+            else{
+                    bateauxAdversaire.remove(Character.valueOf(bateauTouche));
+                    if (bateauxAdversaire.isEmpty())
+                        System.out.println("Vous avez coulé tous les bateaux de l'adversaire!");
+                    else
+                        System.out.println("Bien joué, vous avez coulé un bateau, vous pouvez rejouer !");
             }
             return true; // il a touché donc rejoue
         } else {
@@ -663,7 +667,7 @@ public class MethodesBatailleNavale {
         effaceAffichageConsole();
 
         while (!BATEAUXJ1.isEmpty() && !BATEAUXJ2.isEmpty()) {
-            if(!BATEAUXJ2.isEmpty()) {
+
                 switch (nomBot1) {
                     case "Jack Sparrow":
                         tireSurBateauBotNormal(plateauBot2, plateauBot1Guess, nomBot1, BATEAUXJ2);
@@ -677,12 +681,10 @@ public class MethodesBatailleNavale {
                         tireSurBateauBotCauchemar(plateauBot2, plateauBot1Guess, nomBot1, BATEAUXJ2);
                         break;
                 }
-            }else
-                System.out.println("Je t'ai laminé, je suis le POAT (Pirate Of All Time).");
+                if (BATEAUXJ2.isEmpty())
+                    System.out.println("Je t'ai laminé, je suis le POAT (Pirate Of All Time).");
 
             effaceAffichageConsole();
-
-            if(!BATEAUXJ1.isEmpty()) {
 
                 switch (nomBot2) {
                     case "Jack Sparrow":
@@ -697,8 +699,8 @@ public class MethodesBatailleNavale {
                         tireSurBateauBotCauchemar(plateauBot1, plateauBot2Guess, nomBot2, BATEAUXJ1);
                         break;
                 }
-            }else
-                System.out.println("Je t'ai laminé, je suis le POAT (Pirate Of All Time).");
+                if (BATEAUXJ1.isEmpty())
+                    System.out.println("Je t'ai laminé, je suis le POAT (Pirate Of All Time).");
 
             effaceAffichageConsole();
         }
